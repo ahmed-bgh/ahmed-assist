@@ -23,10 +23,16 @@ export function SectionReveal() {
       { threshold: 0.08, rootMargin: '0px 0px -6% 0px' },
     );
 
+    // Give the initial hidden state one paint before observing. Without this
+    // frame, sections already in view can receive their visible class before
+    // the browser has a chance to animate from the starting position.
     document.body.dataset.revealReady = 'true';
-    sections.forEach((section) => observer.observe(section));
+    const frame = window.requestAnimationFrame(() => {
+      sections.forEach((section) => observer.observe(section));
+    });
 
     return () => {
+      window.cancelAnimationFrame(frame);
       observer.disconnect();
       delete document.body.dataset.revealReady;
     };
