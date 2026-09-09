@@ -1,0 +1,4 @@
+Contact: mailto:Ahmedboughou246@gmail.com
+Preferred-Languages: en
+Policy: https://stalwart-dasik-7f16e8.netlify.app/
+Expires: 2027-09-09T00:00:00.000Z
