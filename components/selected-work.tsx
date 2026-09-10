@@ -28,7 +28,7 @@ const projects = [
 
 export function SelectedWork() {
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  const [playing, setPlaying] = useState<number | null>(null);
+  const [pausedVideos, setPausedVideos] = useState<number[]>([]);
 
   const toggleVideo = async (index: number) => {
     const video = videos.current[index];
@@ -36,19 +36,15 @@ export function SelectedWork() {
 
     if (!video.paused) {
       video.pause();
-      setPlaying(null);
+      setPausedVideos((current) => current.includes(index) ? current : [...current, index]);
       return;
     }
 
-    videos.current.forEach((other, otherIndex) => {
-      if (otherIndex !== index && other && !other.paused) other.pause();
-    });
-
     try {
       await video.play();
-      setPlaying(index);
+      setPausedVideos((current) => current.filter((pausedIndex) => pausedIndex !== index));
     } catch {
-      setPlaying(null);
+      setPausedVideos((current) => current.includes(index) ? current : [...current, index]);
     }
   };
 
@@ -60,7 +56,7 @@ export function SelectedWork() {
         <p className="lede">A few websites and ongoing support projects I’ve helped bring to life.</p>
         <div className="selected-work-grid">
           {projects.map((project, index) => {
-            const isPlaying = playing === index;
+            const isPaused = pausedVideos.includes(index);
             const videoId = `project-reel-${index}`;
             const descriptionId = `project-reel-description-${index}`;
 
@@ -74,24 +70,24 @@ export function SelectedWork() {
                     preload="metadata"
                     muted
                     playsInline
+                    autoPlay
+                    loop
                     aria-describedby={descriptionId}
-                    onPlay={() => setPlaying(index)}
-                    onPause={() => setPlaying((current) => current === index ? null : current)}
-                    onEnded={() => setPlaying(null)}
+                    onPlay={() => setPausedVideos((current) => current.filter((pausedIndex) => pausedIndex !== index))}
+                    onPause={() => setPausedVideos((current) => current.includes(index) ? current : [...current, index])}
                   >
                     <source src={project.video} type="video/mp4" />
                     Your browser does not support the project reel video.
                   </video>
-                  {!isPlaying && <div className="project-video-preview" aria-hidden="true"><span>Project reel</span></div>}
                   <button
                     type="button"
                     className="project-play"
                     aria-controls={videoId}
-                    aria-pressed={isPlaying}
+                    aria-pressed={!isPaused}
                     onClick={() => toggleVideo(index)}
                   >
-                    <span aria-hidden="true">{isPlaying ? 'Ⅱ' : '▶'}</span>
-                    {isPlaying ? 'Pause project reel' : 'Watch project reel'}
+                    <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
+                    {isPaused ? 'Watch project reel' : 'Pause project reel'}
                   </button>
                 </div>
                 <div className="project-card-copy">
