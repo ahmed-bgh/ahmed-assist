@@ -84,10 +84,11 @@ export function SelectedWork() {
                     className="project-play"
                     aria-controls={videoId}
                     aria-pressed={!isPaused}
+                    aria-label={isPaused ? `Play ${project.name} project reel` : `Pause ${project.name} project reel`}
+                    title={isPaused ? 'Play project reel' : 'Pause project reel'}
                     onClick={() => toggleVideo(index)}
                   >
                     <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
-                    {isPaused ? 'Watch project reel' : 'Pause project reel'}
                   </button>
                 </div>
                 <div className="project-card-copy">
