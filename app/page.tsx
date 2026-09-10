@@ -1,4 +1,3 @@
-import Image from 'next/image';
 import { SectionReveal } from '@/components/section-reveal';
 import { SelectedWork } from '@/components/selected-work';
 
@@ -86,16 +85,14 @@ export default function Home() {
       </a>
       <header className="header">
         <div className="wrap header-in">
-          <a className="brand" href="#main">
-            <Image
+          <a className="brand" href="#main" aria-label="Ahmed Assist home">
+            <img
               className="brand-mark"
               src="/ahmed-assist-logo.png"
               alt="Ahmed Assist"
-              width={64}
-              height={64}
-              priority
+              width="64"
+              height="64"
             />
-            Ahmed Assist
           </a>
           <nav className="nav" aria-label="Main navigation">
             <a href="#services">Services</a>
@@ -526,14 +523,17 @@ export default function Home() {
         <div className="wrap footer-wrap">
           <div className="footer-main">
             <div>
-              <a className="footer-brand" href="#main">
-              <Image
-                src="/ahmed-assist-logo.png"
-                alt="Ahmed Assist"
-                width={72}
-                height={72}
-              />{' '}
-                <span>Ahmed Assist</span>
+              <a
+                className="footer-brand"
+                href="#main"
+                aria-label="Ahmed Assist home"
+              >
+                <img
+                  src="/ahmed-assist-logo.png"
+                  alt="Ahmed Assist"
+                  width="72"
+                  height="72"
+                />
               </a>
               <p className="footer-tagline">
                 Websites, creative &amp; practical support
