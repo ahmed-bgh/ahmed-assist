@@ -536,22 +536,22 @@ export default function Home() {
                 />
               </a>
               <p className="footer-tagline">
-                Websites, creative &amp; practical support
+                Thoughtful support for the work that moves you forward.
               </p>
             </div>
             <div className="footer-contact">
-              <span>Let’s make your next step easier.</span>
+              <span>Tell me what you need — we’ll find a clear next step.</span>
               <div>
-                <a href={email}>Email Ahmed</a>
-                <a href={whats}>WhatsApp</a>
+                <a href={email}>Start by email</a>
+                <a href={whats}>Message on WhatsApp</a>
               </div>
             </div>
           </div>
           <div className="footer-bottom">
             <p>© 2026 Ahmed Assist.</p>
             <p>
-              Ahmed Assist is an independent service business, not an official
-              Deathschool partner.
+              Ahmed Assist is independently run and not affiliated with
+              Deathschool.
             </p>
           </div>
         </div>
