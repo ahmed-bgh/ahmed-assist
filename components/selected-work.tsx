@@ -4,47 +4,49 @@ import { useRef, useState } from 'react';
 
 const projects = [
   {
+    id: 'impact-curve-global',
     name: 'Impact Curve Global',
-    description: 'Website, IT, and administrative coordination.',
+    contribution: 'I built the website, later updated its design and messaging, and helped set up Google Forms workflows.',
+    caseStudy: '/work/impact-curve-global',
     href: 'https://impactcurveglobal.com',
-    video: '/portfolio-reels/impact-curve-global-reel.mp4',
-    reelDescription: 'A project reel showing the Impact Curve Global website and its visual identity.',
+    video: '/media/v1/portfolio-reels/impact-curve-global-reel.mp4',
+    poster: '/media/v1/portfolio-posters/impact-curve-global.webp',
   },
   {
+    id: 'erin-merelli',
     name: 'Erin Merelli',
-    description: 'Website and practical digital support.',
+    contribution: 'I expanded the website, prepared a course presentation, and helped with emails sent after purchase.',
+    caseStudy: '/work/erin-merelli',
     href: 'https://erinmerelli.com',
-    video: '/portfolio-reels/erin-merelli-reel.mp4',
-    reelDescription: 'A project reel showing the Erin Merelli website and its visual identity.',
+    video: '/media/v1/portfolio-reels/erin-merelli-reel.mp4',
+    poster: '/media/v1/portfolio-posters/erin-merelli.webp',
   },
   {
+    id: 'lives-transformed',
     name: 'Lives Transformed',
-    description: 'Website and digital support for a mission-led organization.',
+    contribution: 'I helped complete the website by adding and refining its content and sections.',
+    caseStudy: '/work/lives-transformed',
     href: 'https://livestransformed.org',
-    video: '/portfolio-reels/lives-transformed-reel.mp4',
-    reelDescription: 'A project reel showing the Lives Transformed website and its visual identity.',
+    video: '/media/v1/portfolio-reels/lives-transformed-reel.mp4',
+    poster: '/media/v1/portfolio-posters/lives-transformed.webp',
   },
 ] as const;
 
 export function SelectedWork() {
   const videos = useRef<(HTMLVideoElement | null)[]>([]);
-  const [pausedVideos, setPausedVideos] = useState<number[]>([]);
+  const [playing, setPlaying] = useState<number[]>([]);
 
   const toggleVideo = async (index: number) => {
     const video = videos.current[index];
     if (!video) return;
-
     if (!video.paused) {
       video.pause();
-      setPausedVideos((current) => current.includes(index) ? current : [...current, index]);
       return;
     }
-
     try {
       await video.play();
-      setPausedVideos((current) => current.filter((pausedIndex) => pausedIndex !== index));
     } catch {
-      setPausedVideos((current) => current.includes(index) ? current : [...current, index]);
+      // Keep the play button available for retrying.
     }
   };
 
@@ -52,51 +54,66 @@ export function SelectedWork() {
     <section id="selected-work" className="section selected-work-section">
       <div className="wrap">
         <div className="eyebrow">Selected work</div>
-        <h2>Work you can see.</h2>
-        <p className="lede">A few websites and ongoing support projects I’ve helped bring to life.</p>
+        <h2>What I’ve done for clients</h2>
         <div className="selected-work-grid">
           {projects.map((project, index) => {
-            const isPaused = pausedVideos.includes(index);
-            const videoId = `project-reel-${index}`;
-            const descriptionId = `project-reel-description-${index}`;
-
+            const isPlaying = playing.includes(index);
             return (
-              <article className="card project-card" key={project.name}>
+              <article className="card project-card" id={project.id} tabIndex={-1} key={project.id}>
                 <div className="project-video-frame">
                   <video
-                    ref={(element) => { videos.current[index] = element; }}
-                    id={videoId}
+                    ref={(element) => {
+                      videos.current[index] = element;
+                    }}
+                    id={`project-reel-${index}`}
                     className="project-video"
-                    preload="metadata"
+                    preload="none"
                     muted
-                    playsInline
-                    autoPlay
                     loop
-                    aria-describedby={descriptionId}
-                    onPlay={() => setPausedVideos((current) => current.filter((pausedIndex) => pausedIndex !== index))}
-                    onPause={() => setPausedVideos((current) => current.includes(index) ? current : [...current, index])}
+                    playsInline
+                    poster={project.poster}
+                    onPlay={() =>
+                      setPlaying((current) =>
+                        current.includes(index) ? current : [...current, index],
+                      )
+                    }
+                    onPause={() =>
+                      setPlaying((current) =>
+                        current.filter((item) => item !== index),
+                      )
+                    }
+                    onEnded={() =>
+                      setPlaying((current) =>
+                        current.filter((item) => item !== index),
+                      )
+                    }
                   >
                     <source src={project.video} type="video/mp4" />
-                    Your browser does not support the project reel video.
                   </video>
                   <button
                     type="button"
                     className="project-play"
-                    aria-controls={videoId}
-                    aria-pressed={!isPaused}
-                    aria-label={isPaused ? `Play ${project.name} project reel` : `Pause ${project.name} project reel`}
-                    title={isPaused ? 'Play project reel' : 'Pause project reel'}
+                    aria-controls={`project-reel-${index}`}
+                    aria-label={`${isPlaying ? 'Pause' : 'Play'} ${project.name} project reel`}
                     onClick={() => toggleVideo(index)}
                   >
-                    <span aria-hidden="true">{isPaused ? '▶' : 'Ⅱ'}</span>
+                    <span aria-hidden="true">{isPlaying ? 'Ⅱ' : '▶'}</span>
                   </button>
                 </div>
                 <div className="project-card-copy">
                   <h3>{project.name}</h3>
-                  <p>{project.description}</p>
-                  <p id={descriptionId} className="sr-only">{project.reelDescription}</p>
-                  <a className="project-link" href={project.href} target="_blank" rel="noreferrer">
-                    Visit website <span aria-hidden="true">↗</span><span className="sr-only"> (opens in a new tab)</span>
+                  <p>{project.contribution}</p>
+                  <p>
+                    <a className="project-link" href={project.caseStudy}>
+                      Read the {project.name} case study
+                    </a>
+                  </p>
+                  <a
+                    className="project-link"
+                    href={project.href}
+                    aria-label={`Check live website: ${project.name}`}
+                  >
+                    Check live website <span aria-hidden="true">→</span>
                   </a>
                 </div>
               </article>

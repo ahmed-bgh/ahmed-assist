@@ -1,7 +1,17 @@
+import type { Metadata } from 'next';
 import { SectionReveal } from '@/components/section-reveal';
 import { SelectedWork } from '@/components/selected-work';
+import { EnquiryForm } from '@/components/enquiry-form';
+import { OrbitalWorkspace } from '@/components/header-drafts';
+import { FooterOrbit } from '@/components/footer-orbit';
+import { ScrollStreams } from '@/components/scroll-streams';
+import { CompanionDrafts } from '@/components/companion-drafts';
 
-export default function Home() {
+export const metadata: Metadata = {
+  alternates: { canonical: '/' },
+};
+
+export default function Home({ companionDraft = false }: { companionDraft?: boolean }) {
   const email =
     'mailto:Ahmedboughou246@gmail.com?subject=Ahmed%20Assist%20enquiry';
   const whats =
@@ -28,25 +38,25 @@ export default function Home() {
       'Launch with a polished website, online shop, and essential visual materials—all working together from day one.',
       [
         'A customized 10–20-page website with e-commerce.',
-        'Advanced SEO: page titles and descriptions, heading structure, descriptive image text, internal links, and checks of available indexing and sitemap settings.',
-        'Monthly website maintenance and updates: 5 hours at $30/hour.',
+        'SEO foundations: page titles and descriptions, heading structure, descriptive image text, internal links, and checks of available indexing and sitemap settings.',
+        'Optional website maintenance and updates: 5 hours per month.',
         '10 social media graphics to get you started, using your captions and subject-matter content.',
       ],
       [
         'Estimated initial work: 60–120 hours.',
         'At $25/hour: $1,500–$3,000.',
         'At $30/hour: $1,800–$3,600.',
-        'Maintenance: $150 for 5 hours/month, billed separately as agreed with you.',
+        'Optional maintenance is billed separately. I’ll confirm the rate in writing.',
       ],
       'You’re launching a business that needs an online shop, a larger website, and help keeping it current.',
       'Business Launch',
     ],
     [
-      'Personal Assistant',
+      'Ongoing Website & Admin Support',
       'Consistent website, content, and admin support that keeps your business moving.',
       [
         'Website work, from a 5–10-page non-commerce site to a customized 10–20-page website with e-commerce.',
-        'Optimized SEO and monthly plus weekly website updates or maintenance.',
+        'SEO foundations plus scheduled website updates and maintenance.',
         '10 initial social media graphics, a branding session and new branding assets.',
         'Email campaign management and 5–10 visual social media posts per week.',
       ],
@@ -57,7 +67,7 @@ export default function Home() {
         'Recurring work is scheduled and billed separately as agreed with you.',
       ],
       'You want one person to help regularly across your website, visuals, email, and business tasks.',
-      'Personal Assistant',
+      'Ongoing Website & Admin Support',
     ],
     [
       'Custom Support',
@@ -78,110 +88,82 @@ export default function Home() {
     ],
   ];
   return (
-    <main id="main" className="site">
+    <main id="main" className="site stream-draft">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            '@context': 'https://schema.org',
+            '@type': 'ProfessionalService',
+            name: 'Ahmed Assist',
+            url: 'https://ahmed-assist.netlify.app/',
+            email: 'mailto:Ahmedboughou246@gmail.com',
+            telephone: '+212604008205',
+            address: { '@type': 'PostalAddress', addressCountry: 'MA' },
+            founder: { '@type': 'Person', name: 'Ahmed Boughou' },
+            description:
+              'Website, systems, and practical digital support for nonprofits, consultants, coaches, course creators, and small expert-led teams.',
+            serviceType: [
+              'Website design and maintenance',
+              'Digital systems support',
+              'Administrative and IT coordination',
+            ],
+          }),
+        }}
+      />
       <SectionReveal />
-      <a className="skip" href="#content">
+      <a className="skip" href="#services">
         Skip to content
       </a>
-      <header className="header">
-        <div className="wrap header-in">
-          <a className="brand" href="#main" aria-label="Ahmed Assist home">
-            <img
-              className="brand-mark"
-              src="/ahmed-assist-logo.png"
-              alt="Ahmed Assist"
-              width="64"
-              height="64"
-            />
-          </a>
-          <nav className="nav" aria-label="Main navigation">
-            <a href="#services">Services</a>
-            <a href="#about">About</a>
-            <a href="#process">How it works</a>
-            <a href="#kind-words">Kind words</a>
-            <a href="#contact">Contact</a>
-          </nav>
-          <details className="mobile-nav">
-            <summary>
-              Menu <span aria-hidden="true">+</span>
-            </summary>
-            <nav aria-label="Mobile navigation">
-              <a href="#services">Services</a>
-              <a href="#packages">Starting points</a>
-              <a href="#about">About</a>
-              <a href="#process">How it works</a>
-              <a href="#kind-words">Kind words</a>
-              <a href="#contact">Contact</a>
-            </nav>
-          </details>
-        </div>
-      </header>
       <div id="content">
-        <section className="hero">
-          <div className="wrap">
-            <div className="hero-copy">
-              <p className="eyebrow">Websites, creative & practical support</p>
-              <h1>
-                Websites, creative help, and practical support for your next
-                step.
-              </h1>
-              <p>
-                I’m Ahmed, a freelance website, creative, and administrative
-                support partner. I help independent professionals and small
-                businesses get established online and keep the practical work
-                moving with clear estimates and support shaped around your
-                priorities.
-              </p>
-              <div className="actions">
-                <a className="button primary" href={email}>
-                  Email Ahmed
-                </a>
-                <a className="button secondary" href={whats}>
-                  Message on WhatsApp
-                </a>
-              </div>
-              <p className="support">
-                Working directly with me · Clear hourly estimates · Scheduled
-                support seven days a week
-              </p>
-            </div>
-          </div>
-        </section>
-        <section id="services" className="section tint">
+        <OrbitalWorkspace live />
+        <section id="services" tabIndex={-1} className="section tint">
           <div className="wrap">
             <div className="eyebrow">Services</div>
-            <h2>You know your work. I can help with the practical side.</h2>
+            <h2>How I can help</h2>
             <p className="lede">
-              Starting a business brings plenty of unfamiliar tasks. I can help
-              you turn your plans into a website, prepare visual content, and
-              organize the work that keeps things moving.
+              Need to launch a site, finish one you started, or get recurring
+              tasks off your list? Start with the work you need help with.
             </p>
             <div className="services">
               <article className="card">
-                <h3>Websites</h3>
+                <h3>Website design and maintenance</h3>
                 <p>
-                  New websites and updates using Wix, Squarespace, Hostinger,
-                  GoDaddy, and AI-assisted website development where
-                  appropriate.
+                  Website builds, redesigns, edits, and ongoing maintenance for
+                  Squarespace, Hostinger, Wix, GoDaddy, and other suitable
+                  platforms. This includes clearer structure, navigation,
+                  visuals, and trust-building content layouts.
                 </p>
+                <a className="project-link" href="/services/websites">
+                  Explore website services →
+                </a>
               </article>
               <article className="card">
-                <h3>Creative and email support</h3>
+                <h3>Remote IT support</h3>
                 <p>
-                  Canva graphics, visual social posts, video editing, and email
-                  campaign support with Flodesk, Mailchimp, and Brevo.
+                  Get help setting up Google Workspace, organizing access, or managing the tools your small team uses every day.
                 </p>
+                <a className="project-link" href="/services/remote-it-support">
+                  Explore remote IT support →
+                </a>
               </article>
               <article className="card">
-                <h3>Practical business help</h3>
+                <h3>Ongoing admin and website support</h3>
                 <p>
-                  Research, administrative coordination, marketing essentials,
-                  and help making useful AI prompts part of your workflow.
+                  Recurring website updates, documents, PDFs, and social media graphics.
                 </p>
+                <a className="project-link" href="/services/admin-support">Explore admin support →</a>
+              </article>
+              <article className="card">
+                <h3>Workflow automation</h3>
+                <p>Cut down on repeat tasks with form workflows and post-purchase emails.</p>
+                <a className="project-link" href="/services/workflow-automation">Explore workflow automation →</a>
               </article>
             </div>
             <p className="note">
-              If you feel like I can help, please don’t hesitate to ask.
+              SEO work focuses on practical foundations: page titles,
+              descriptions, heading structure, descriptive image text, internal
+              links, and available indexing and sitemap checks.
             </p>
           </div>
         </section>
@@ -206,12 +188,12 @@ export default function Home() {
                     <strong>{intro}</strong>
                   </p>
                   <details className="package-details">
-                    <summary>Package details & pricing</summary>
+                    <summary>{name} details and pricing</summary>
                     <div className="detail-group">
                       <h4>Pricing</h4>
                       <ul>
                         {(pricing as string[]).map((item, index) => (
-                          <li key={`${name}-price-${index}`}>{item}</li>
+                          <li key={`${String(name)}-price-${index}`}>{item}</li>
                         ))}
                       </ul>
                     </div>
@@ -223,7 +205,7 @@ export default function Home() {
                     </div>
                     <div className="detail-group">
                       <h4>What’s included</h4>
-                      {name === 'Personal Assistant' && (
+                      {name === 'Ongoing Website & Admin Support' && (
                         <p className="detail-note">
                           You have access to everything in Website Essentials
                           and Business Launch, plus branding and recurring
@@ -232,7 +214,7 @@ export default function Home() {
                       )}
                       <ul>
                         {(items as string[]).map((item, index) => (
-                          <li key={`${name}-item-${index}`}>{item}</li>
+                          <li key={`${String(name)}-item-${index}`}>{item}</li>
                         ))}
                       </ul>
                     </div>
@@ -241,149 +223,39 @@ export default function Home() {
                     <a
                       className="button primary"
                       href={`mailto:Ahmedboughou246@gmail.com?subject=${encodeURIComponent(subject as string)}`}
+
                     >
-                      Email about this package
+                      Email about {name}
                     </a>
                     <a
                       className="button secondary"
-                      href={`https://wa.me/212604008205?text=${encodeURIComponent(`Hi Ahmed, I'm interested in the ${subject} package.`)}`}
+                      href={`https://wa.me/212604008205?text=${encodeURIComponent(`Hi Ahmed, I'm interested in the ${String(subject)} package.`)}`}
+
                     >
-                      Ask on WhatsApp
+                      Ask about {name} on WhatsApp
                     </a>
                   </div>
                 </article>
               ))}
             </div>
-          </div>
-        </section>
-        <section className="section tint">
-          <div className="wrap">
-            <div className="eyebrow">At a glance</div>
-            <h2>Compare the starting points.</h2>
-            <p className="lede">
-              Use this quick guide to see which type of support best fits the
-              work in front of you.
-            </p>
-            <div className="comparison desktop-comparison">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Service</th>
-                    <th>Website Essentials</th>
-                    <th>Business Launch</th>
-                    <th>Personal Assistant</th>
-                    <th>Custom Support</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {[
-                    [
-                      'Website',
-                      '5–10 pages; existing brand',
-                      '10–20 pages; customized',
-                      'Both scopes, scheduled over time',
-                      'As agreed',
-                    ],
-                    [
-                      'E-commerce',
-                      'No',
-                      'Included',
-                      'Included when needed',
-                      'As agreed',
-                    ],
-                    ['SEO', 'Foundational', 'Advanced', 'Optimized'],
-                    [
-                      'Maintenance',
-                      'Not included',
-                      '5 hours/month; billed separately as agreed with the client',
-                      'Monthly and weekly support; billed separately as agreed with the client',
-                      'As agreed',
-                    ],
-                    [
-                      'Social visuals',
-                      'Not included',
-                      '10 initial graphics',
-                      '10 initial graphics + 5–10 posts/week',
-                      'As agreed',
-                    ],
-                    [
-                      'Hours',
-                      '30–50/project',
-                      '60–120 initial + monthly maintenance',
-                      '15–25/week',
-                      'Individually quoted',
-                    ],
-                  ].map((r) => (
-                    <tr key={r[0]}>
-                      {r.map((c, i) => (
-                        <td key={`${r[0]}-${i}`}>
-                          {i === 0 ? <strong>{c}</strong> : c}
-                        </td>
-                      ))}
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
-            <div className="mobile-comparison">
-              {[
-                [
-                  'Website Essentials',
-                  '5–10-page website using your existing brand',
-                  'Foundational SEO · no e-commerce',
-                  '30–50 hours per project',
-                ],
-                [
-                  'Business Launch',
-                  '10–20-page customized website with e-commerce',
-                  'Advanced SEO · 10 initial graphics · monthly maintenance',
-                  '60–120 initial hours + monthly maintenance',
-                ],
-                [
-                  'Personal Assistant',
-                  'Flexible website scope with ongoing practical support',
-                  'Optimized SEO · branding · email and social support · weekly care',
-                  '15–25 hours per week',
-                ],
-                [
-                  'Custom Support',
-                  'A tailored mix of services',
-                  'Scope, hours, and price agreed together',
-                  'Quoted individually',
-                ],
-              ].map(([name, scope, includes, hours]) => (
-                <article className="compare-card" key={name}>
-                  <h3>{name}</h3>
-                  <dl>
-                    <div>
-                      <dt>Website</dt>
-                      <dd>{scope}</dd>
-                    </div>
-                    <div>
-                      <dt>Included</dt>
-                      <dd>{includes}</dd>
-                    </div>
-                    <div>
-                      <dt>Hours</dt>
-                      <dd>{hours}</dd>
-                    </div>
-                  </dl>
-                </article>
-              ))}
-            </div>
+            <p><a href="/service-information#packages">Compare packages</a></p>
           </div>
         </section>
         <section id="about" className="section">
           <div className="wrap about-grid">
             <div>
               <div className="eyebrow">About Ahmed</div>
-              <h2>Practical support, thoughtfully delivered.</h2>
+              <h2>
+                One dependable point of contact for the practical digital work.
+              </h2>
+              <div id="art-about" />
             </div>
             <div>
               <p>
-                I’m Ahmed, based in Morocco. I help independent professionals
-                and small businesses turn their ideas into a clearer online
-                presence and smoother day-to-day work.
+                I’m Ahmed Boughou, based in Morocco. I work with nonprofits, nonprofit
+                consultants, coaches, course creators, and other small
+                expert-led teams that need a clearer online presence and
+                smoother day-to-day systems.
               </p>
               <p>
                 Since January 2023, I’ve worked as Admin and IT Coordinator with
@@ -392,11 +264,20 @@ export default function Home() {
                 and Personal Assistant.
               </p>
               <p>
-                My work brings together websites, creative support, and everyday
-                organization. I listen first, explain the options plainly, and
-                focus on useful next steps. When we work together, you deal
-                directly with me and we agree priorities, hours, and timing from
-                the start.
+                Recent work includes a visual and messaging redesign plus Google
+                Forms workflows for Impact Curve Global; a website expansion,
+                course presentation, and post-purchase emails for Erin Merelli;
+                and content and section updates that helped complete the Lives
+                Transformed website.
+              </p>
+              <p>
+                My work brings together websites, systems, creative support, and
+                everyday organization. I listen first, explain options plainly,
+                and focus on useful next steps. You work directly with me; we
+                scope, estimate, and approve work before anything is published.
+                Your access and privacy stay in your control—I will not ask for
+                banking details, and I can guide you through sensitive steps
+                when needed.
               </p>
             </div>
           </div>
@@ -409,11 +290,11 @@ export default function Home() {
               {[
                 [
                   'Tell me what you need.',
-                  'Email or WhatsApp me with your business, priorities, and the package you’re considering. You don’t need a perfect brief.',
+                  'Send me a few lines about your team and what you need help with. I can suggest a starting point.',
                 ],
                 [
                   'Agree on the work.',
-                  'I’ll outline the scope, estimated hours, fees, materials needed, and a practical schedule.',
+                  'I’ll outline the scope, estimated hours, fees, materials needed, and a practical schedule. We agree the work before it is published.',
                 ],
                 [
                   'Create and review.',
@@ -435,32 +316,43 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="kind-words" className="section">
-          <div className="wrap testimonial">
-            <div className="eyebrow">Kind words</div>
-            <h2>Kind words, shared with permission.</h2>
-            <div className="empty">
-              There are no published testimonials yet. If we’ve worked together,
-              I’d be glad to hear about your experience.
+        <section id="contact" className="section">
+          <div className="wrap contact-grid">
+            <div>
+              <h2>Tell me what you need</h2>
+              <p>
+                A few sentences are enough. Tell me what you’re working on and
+                where you could use help. I’ll reply with any questions and
+                suggest a next step.
+              </p>
+              <p className="support">
+                <a
+                  href={email}
+
+                >
+                  Email Ahmed
+                </a>{' '}
+                or{' '}
+                <a
+                  href="https://wa.me/212604008205?text=Hi%20Ahmed%2C%20I%27d%20like%20to%20request%20a%2015-minute%20call."
+
+                >
+                  request a 15-minute call on WhatsApp
+                </a>
+                .
+              </p>
+              <div id="art-contact" />
             </div>
-            <div className="actions">
-              <a
-                className="button primary"
-                href="mailto:Ahmedboughou246@gmail.com?subject=Testimonial%20for%20Ahmed%20Assist"
-              >
-                Email a testimonial
-              </a>
+            <div>
+              <EnquiryForm general />
             </div>
-            <p className="privacy">
-              I’ll confirm your permission before publishing anything. Only
-              approved testimonials and display names appear publicly.
-            </p>
           </div>
         </section>
         <section id="faq" className="section tint">
           <div className="wrap">
             <div className="eyebrow">Questions</div>
             <h2>A few useful answers.</h2>
+            <div className="companion-faq-grid">
             <div className="faq">
               {[
                 [
@@ -468,8 +360,8 @@ export default function Home() {
                   'No. Tell me what you’re trying to do, your priorities, and your budget. I can suggest a starting point or put together a custom scope.',
                 ],
                 [
-                  'Do you only work with death doulas?',
-                  'No. I welcome death doulas and people starting their practices, as well as other independent professionals and small businesses. Ahmed Assist is my independent business and is not officially affiliated with Deathschool.',
+                  'Can you help with a website I already have?',
+                  'Yes. I can update pages, improve navigation, or help finish a site you started on a platform I support.',
                 ],
                 [
                   'How does pricing work?',
@@ -477,7 +369,11 @@ export default function Home() {
                 ],
                 [
                   'Can you work on weekends?',
-                  'Yes. I offer scheduled support seven days a week. Working times, priorities, and turnaround are agreed together; this does not mean 24-hour coverage or immediate replies.',
+                  'Weekend work may be available when it is agreed in advance. Response times, working times, priorities, and turnaround are confirmed for each engagement; this is not a 24-hour emergency service.',
+                ],
+                [
+                  'What is included in the free website visibility review?',
+                  'It is a short written review of your website’s three highest-priority improvements, focused on clarity, navigation, trust, and practical visibility foundations. It does not include implementation or a full redesign plan.',
                 ],
               ].map(([q, a]) => (
                 <details key={q}>
@@ -486,36 +382,23 @@ export default function Home() {
                 </details>
               ))}
             </div>
+            <div id="art-faq" />
+            </div>
           </div>
         </section>
-        <section id="contact" className="section">
+        <section id="visibility-review" className="section tint">
           <div className="wrap contact-grid">
             <div>
-              <div className="eyebrow">Contact</div>
-              <h2>What could you use a hand with?</h2>
-            </div>
-            <div>
+              <h2>Already have a website? Get a free review</h2>
               <p>
-                Tell me a little about your business, what you need, and when
-                you hope to get started. I’ll help you find a practical next
-                step.
+                Send me your link and what you’d like to improve. I’ll review
+                how clearly your site explains what you do, how easy it is to
+                use, and whether the basics are in place for search. I’ll send
+                back the three changes I’d make first.
               </p>
-              <div className="actions">
-                <a className="button primary" href={email}>
-                  Email Ahmed
-                </a>
-                <a className="button secondary" href={whats}>
-                  Message on WhatsApp
-                </a>
-              </div>
-              <p className="support">
-                Ahmedboughou246@gmail.com
-                <br />
-                +212 604 008 205
-                <br />
-                Based in Morocco · Scheduled support seven days a week
-              </p>
+              <div id="art-review" />
             </div>
+            <EnquiryForm />
           </div>
         </section>
       </div>
@@ -529,33 +412,38 @@ export default function Home() {
                 aria-label="Ahmed Assist home"
               >
                 <img
-                  src="/ahmed-assist-logo.png"
-                  alt="Ahmed Assist"
+                  className="animated-logo"
+                  src="/media/v1/brand-logo-dark.webp"
+                  alt=""
                   width="72"
                   height="72"
                 />
+                <span>Ahmed Assist</span>
               </a>
+              <h2>Let’s find a clear next step.</h2>
               <p className="footer-tagline">
-                Thoughtful support for the work that moves you forward.
+                Dependable digital support for meaningful work.
               </p>
-            </div>
-            <div className="footer-contact">
-              <span>Tell me what you need — we’ll find a clear next step.</span>
-              <div>
+              <div className="footer-actions">
                 <a href={email}>Start by email</a>
                 <a href={whats}>Message on WhatsApp</a>
               </div>
             </div>
+            <FooterOrbit streams />
           </div>
           <div className="footer-bottom">
-            <p>© 2026 Ahmed Assist.</p>
             <p>
-              Ahmed Assist is independently run and not affiliated with
-              Deathschool.
+              © 2026 Ahmed Assist. · <a href="/privacy">Privacy</a> ·{' '}
+              <a href="/service-information">Service information</a>
+            </p>
+            <p>
+              Ahmed Assist is independently run.
             </p>
           </div>
         </div>
       </footer>
+      {!companionDraft && <ScrollStreams />}
+      {!companionDraft && <CompanionDrafts showOptions={false} />}
     </main>
   );
 }
